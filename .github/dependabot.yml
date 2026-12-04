@@ -12,10 +12,12 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # vitest >= 4 requires Node >= 20.0.0 and vitest >= 5 requires Node >= 22.12.0; x402-avm-js supports Node >= 20 and tests Node 20/22/24 in CI; keep vitest on 3.x
+      # vitest 5 requires Node >= 22.12, but x402-avm-js supports Node >= 20 (CI tests 20, 22 and 24).
+      # The coverage plugin must match the vitest major, so hold both on 4.x.
       - dependency-name: "vitest"
-        update-types:
-          - "version-update:semver-major"
+        versions: [">=5"]
+      - dependency-name: "@vitest/coverage-v8"
+        versions: [">=5"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
